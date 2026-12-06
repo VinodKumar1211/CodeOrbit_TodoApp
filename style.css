@@ -1,0 +1,34 @@
+:root {
+  --bg: #f3efe6; --card: #fffdf8; --ink: #1d2433; --muted: #667085;
+  --line: #ded7c7; --accent: #2f4bd8; --danger: #b42318; --done: #8a8f98;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; display: grid; place-items: start center; padding: 40px 16px; }
+.app { width: min(560px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+h1 { margin: 0; font-size: 1.8rem; letter-spacing: -0.02em; }
+.count { margin: 4px 0 20px; color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+:focus-visible { outline: 3px solid #f59f00; outline-offset: 2px; }
+
+.add { display: flex; gap: 8px; }
+.add input { flex: 1; padding: 11px 12px; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+button { font: inherit; cursor: pointer; }
+.add button { padding: 0 18px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; }
+.error { color: var(--danger); min-height: 1.4em; margin: 6px 0 0; font-size: 0.9rem; }
+
+.filters { display: flex; gap: 6px; margin: 10px 0 14px; }
+.filters button { padding: 5px 14px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: var(--muted); }
+.filters button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.item { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); }
+.item input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.item .text { flex: 1; word-break: break-word; }
+.item.done .text { text-decoration: line-through; color: var(--done); }
+.item .edit-input { flex: 1; padding: 7px 9px; font: inherit; border: 1px solid var(--accent); border-radius: 6px; }
+.item .act { border: 1px solid var(--line); background: transparent; border-radius: 6px; padding: 4px 10px; font-size: 0.85rem; color: var(--ink); }
+.item .act.del { color: var(--danger); }
+.item .act:hover { background: #f1ece0; }
+.empty { color: var(--muted); text-align: center; padding: 24px 0 8px; }
+.link { margin-top: 16px; background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0; }
+@media (max-width: 420px) { .app { padding: 20px; } .item { flex-wrap: wrap; } }
